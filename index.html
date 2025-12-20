@@ -4,9 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Robert Sava</title>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="ec410179-50c9-4b96-95a4-d587f4982c53"></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
+    <script type="text/javascript">
+      (() => {
+        const name = 'outbound-link-click';
+        document.querySelectorAll('a').forEach(a => {
+          if (a.host !== window.location.host && !a.getAttribute('data-umami-event')) {
+            a.setAttribute('data-umami-event', name);
+            a.setAttribute('data-umami-event-url', a.href);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
