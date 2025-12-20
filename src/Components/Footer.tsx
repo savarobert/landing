@@ -32,7 +32,7 @@ function Footer() {
                 <Link href="mailto:contact@robertsava.com" color="inherit"><Email/></Link>
                 </Stack>
                 <Typography sx={{ fontFamily: "monospace", marginTop: "16px" }}>
-                    &gt; echo "© {date} Robert Sava"
+                    {`> echo "© ${date} Robert Sava"`}
                 </Typography>
                 <Typography sx={{ fontFamily: "monospace", marginTop: "8px" }}>
                     &gt; cat source_info.txt
