@@ -8,8 +8,8 @@ function Header() {
         <>
             <Grid container spacing={2} minHeight={160}  alignItems="center">
                 
-                <Grid size={10} justifyContent="end"><h1>Robert Sava</h1></Grid>
-                <Grid display="flex" alignItems="right" size={2} justifyContent="flex-end">
+                <Grid size={10} sx={{ display: 'flex', justifyContent: 'flex-end' }}><h1>Robert Sava</h1></Grid>
+                <Grid display="flex" alignItems="right" size={2} sx={{ justifyContent: 'flex-end' }}>
                     <Avatar src={avatarLogo} sx={{ width: 48, height: 48 }}/>
                 </Grid>
             </Grid>
