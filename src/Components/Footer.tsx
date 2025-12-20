@@ -7,7 +7,7 @@ function Footer() {
     const consoleStyle = {
         fontFamily: "monospace",
         //color: "#33ff33", // Console green color
-        zzbackgroundColor: "#000",
+        backgroundColor: "#000",
         padding: "16px",
         width: "100%"
     };
