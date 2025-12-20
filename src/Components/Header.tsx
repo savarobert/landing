@@ -6,10 +6,10 @@ function Header() {
 
     return (
         <>
-            <Grid container spacing={2} minHeight={160} justifyContent="center" alignItems="center">
+            <Grid container spacing={2} minHeight={160}  alignItems="center">
                 
-                <Grid size={10}><h1>Robert Sava</h1></Grid>
-                <Grid display="flex" justifyContent="center" alignItems="right" size={2}>
+                <Grid size={10} justifyContent="end"><h1>Robert Sava</h1></Grid>
+                <Grid display="flex" alignItems="right" size={2} justifyContent="flex-end">
                     <Avatar src={avatarLogo} sx={{ width: 48, height: 48 }}/>
                 </Grid>
             </Grid>
