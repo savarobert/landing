@@ -1,0 +1,71 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Publish dist while preserving CNAME
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const ghpages = require('gh-pages');
+
+          if (fs.existsSync('dist/CNAME')) {
+            throw new Error('dist/CNAME must be absent to preserve the existing domain configuration.');
+          }
+
+          ghpages.publish('dist', {
+            branch: 'gh-pages',
+            repo: `https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/${process.env.GITHUB_REPOSITORY}.git`,
+            silent: true,
+            // Remove stale assets without deleting or rewriting the existing CNAME.
+            remove: ['**/*', '!CNAME'],
+            user: {
+              name: 'github-actions[bot]',
+              email: '41898282+github-actions[bot]@users.noreply.github.com',
+            },
+          }, (error) => {
+            if (error) {
+              console.error('Publishing the gh-pages branch failed.');
+              process.exitCode = 1;
+            }
+          });
+          NODE
+
+      - name: Request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

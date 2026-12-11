@@ -26,7 +26,7 @@ function Footer() {
                 <Typography sx={{ fontFamily: "monospace" }}>
                     &gt; connect --social-media
                 </Typography>
-                <Stack spacing={2} direction="row" justifyContent="center" sx={{ marginLeft: "20px", marginTop: "8px" }}>
+                <Stack spacing={2} direction="row" sx={{ justifyContent: "center", marginLeft: "20px", marginTop: "8px" }}>
                 <Link href="https://github.com/savarobert" color="inherit"><GitHub/></Link>
                 <Link href="https://www.linkedin.com/in/savarobert" color="inherit"><LinkedIn/></Link>
                 <Link href="mailto:contact@robertsava.com" color="inherit"><Email/></Link>
