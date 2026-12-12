@@ -1,22 +1,24 @@
-import Grid from '@mui/material/Grid';
-import Avatar from '@mui/material/Avatar';
 import avatarLogo from '../assets/avatar.jpeg'
 
 function Header() {
-
-    return (
-        <>
-            <Grid container spacing={2} sx={{ minHeight: 160, alignItems: 'center' }}>
-                
-                <Grid size={10} sx={{ display: 'flex', justifyContent: 'flex-end' }}><h1>Robert Sava</h1></Grid>
-                <Grid size={2} sx={{ display: 'flex', alignItems: 'right', justifyContent: 'flex-end' }}>
-                    <Avatar src={avatarLogo} sx={{ width: 48, height: 48 }}/>
-                </Grid>
-            </Grid>
-
-        </>
-    );
-
+  return (
+    <header className="intro">
+      <p className="command"><span aria-hidden="true">$</span> whoami</p>
+      <div className="identity">
+        <div>
+          <h1>Robert Sava</h1>
+          <p className="role">Software engineer</p>
+        </div>
+        <img
+          className="avatar"
+          src={avatarLogo}
+          alt="Robert Sava"
+          width="88"
+          height="88"
+        />
+      </div>
+    </header>
+  )
 }
 
 export default Header

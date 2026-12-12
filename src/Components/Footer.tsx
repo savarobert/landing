@@ -1,51 +1,40 @@
-import { Box, Typography, Stack, Link } from "@mui/material";
-import { GitHub, LinkedIn, Email } from '@mui/icons-material';
-
 function Footer() {
-    const date = new Date().getFullYear();
+  const date = new Date().getFullYear()
 
-    const consoleStyle = {
-        fontFamily: "monospace",
-        //color: "#33ff33", // Console green color
-        backgroundColor: "#000",
-        padding: "16px",
-        width: "100%"
-    };
+  return (
+    <footer>
+      <section className="connect" aria-labelledby="connect-heading">
+        <h2 className="command" id="connect-heading">
+          <span aria-hidden="true">$</span> connect --social-media
+        </h2>
+        <nav className="command-output social-links" aria-label="Connect with Robert">
+          <a href="https://github.com/savarobert" data-umami-event="outbound-link-click" data-umami-event-url="https://github.com/savarobert">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/savarobert" data-umami-event="outbound-link-click" data-umami-event-url="https://www.linkedin.com/in/savarobert">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:contact@robertsava.com" data-umami-event="outbound-link-click" data-umami-event-url="mailto:contact@robertsava.com">
+            Email <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </section>
 
-    const linkStyle = {
-        fontFamily: "monospace",
-        //color: "#33ff33",
-        textDecoration: "underline",
-        marginLeft: "4px",
-        marginRight: "4px"
-    };
-
-    return (
-        <>
-            <Box sx={consoleStyle}>
-                <Typography sx={{ fontFamily: "monospace" }}>
-                    &gt; connect --social-media
-                </Typography>
-                <Stack spacing={2} direction="row" sx={{ justifyContent: "center", marginLeft: "20px", marginTop: "8px" }}>
-                <Link href="https://github.com/savarobert" color="inherit"><GitHub/></Link>
-                <Link href="https://www.linkedin.com/in/savarobert" color="inherit"><LinkedIn/></Link>
-                <Link href="mailto:contact@robertsava.com" color="inherit"><Email/></Link>
-                </Stack>
-                <Typography sx={{ fontFamily: "monospace", marginTop: "16px" }}>
-                    {`> echo "© ${date} Robert Sava"`}
-                </Typography>
-                <Typography sx={{ fontFamily: "monospace", marginTop: "8px" }}>
-                    &gt; cat source_info.txt
-                </Typography>
-                <Typography sx={{ fontFamily: "monospace", marginLeft: "20px" }}>
-                    Source code available at:
-                    <Link href="https://github.com/savarobert/landing" sx={linkStyle}>
-                        github.com/savarobert/landing
-                    </Link>
-                </Typography>
-            </Box>
-        </>
-    );
+      <div className="colophon">
+        <p className="command"><span aria-hidden="true">$</span> cat source_info.txt</p>
+        <p className="command-output source-info">
+          Source code available at{' '}
+          <a href="https://github.com/savarobert/landing" data-umami-event="outbound-link-click" data-umami-event-url="https://github.com/savarobert/landing">
+            github.com/savarobert/landing
+          </a>
+        </p>
+        <p className="copyright">© {date} Robert Sava</p>
+        <p className="command idle-prompt" aria-hidden="true">
+          <span>$</span> <span className="cursor" />
+        </p>
+      </div>
+    </footer>
+  )
 }
 
 export default Footer
