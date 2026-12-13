@@ -1,10 +1,11 @@
 #root {
   width: 100%;
+  min-width: 0;
 }
 
 .terminal {
-  width: min(100% - 64px, 720px);
-  margin: clamp(48px, 10vh, 112px) auto 64px;
+  width: min(calc(100% - 64px), 720px);
+  margin: clamp(48px, 9vh, 96px) auto 48px;
 }
 
 .session {
@@ -14,23 +15,26 @@
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
   font-size: 12px;
+  line-height: 1.5;
 }
 
 .session-host {
   color: var(--accent);
 }
 
-.session-path {
+.session-path,
+.session-label {
   color: var(--muted);
 }
 
 .session-label {
   margin-left: auto;
-  color: var(--muted);
+  text-align: right;
 }
 
 .intro {
   padding-top: 32px;
+  animation: arrive 500ms ease-out both;
 }
 
 .command {
@@ -41,9 +45,11 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .command > span:first-child {
+  flex: 0 0 auto;
   color: var(--accent);
 }
 
@@ -52,12 +58,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 22px;
+  margin-top: 24px;
   padding-left: 20px;
 }
 
+.identity > div {
+  min-width: 0;
+}
+
 h1 {
-  color: #edf0e9;
   font-size: clamp(28px, 5vw, 40px);
   font-weight: 600;
   letter-spacing: -1.6px;
@@ -67,21 +76,22 @@ h1 {
 .role {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .avatar {
   display: block;
   flex: 0 0 auto;
-  width: 88px;
-  height: 88px;
+  width: 104px;
+  height: 104px;
   object-fit: cover;
-  border: 1px solid #3c4736;
-  border-radius: 5px;
+  border: 1px solid #424e3a;
+  border-radius: 10px;
 }
 
 .about {
   margin-top: 42px;
+  animation: arrive 500ms 60ms ease-out both;
 }
 
 .command-output {
@@ -89,96 +99,216 @@ h1 {
 }
 
 .prose {
-  max-width: 650px;
+  max-width: 62ch;
   margin-top: 18px;
+  color: #cbd1c6;
+  overflow-wrap: break-word;
 }
 
 .prose p + p {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .greeting {
-  color: #edf0e9;
+  color: #f0f2ec;
+  font-weight: 500;
 }
 
+.projects,
 .connect {
-  margin-top: 34px;
+  margin-top: 36px;
+}
+
+.projects {
+  animation: arrive 500ms 120ms ease-out both;
+}
+
+.project-list {
+  margin: 18px 0 0;
+  list-style: none;
+}
+
+.project-list li + li {
+  margin-top: 20px;
+}
+
+.project-list a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.project-description {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: break-word;
+}
+
+footer {
+  animation: arrive 500ms 120ms ease-out both;
 }
 
 .social-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px 30px;
-  margin-top: 14px;
+  gap: 8px 32px;
+  margin-top: 12px;
 }
 
-.social-links a {
+.social-links a,
+.footer-row a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 40px;
+  gap: 8px;
+  min-height: 44px;
   text-decoration: none;
 }
 
-.social-links a span {
+.social-links a span,
+.footer-row a span {
+  display: inline-block;
   color: var(--muted);
   font-size: 14px;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
-.social-links a:hover {
+.social-links a:hover span,
+.footer-row a:hover span {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.social-links a:hover,
+.footer-row a:hover {
   text-decoration: underline;
 }
 
-.colophon {
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
+.email-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.source-info {
-  margin-top: 10px;
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
   color: var(--muted);
-  font-size: 12px;
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
-.source-info a {
-  color: #c5cfbf;
+.copy-email svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
 }
 
-.source-info a:hover {
+.copy-email:hover {
+  border-color: var(--border);
+  background: #191e17;
   color: var(--accent);
 }
 
-.copyright {
-  margin-top: 18px;
-  padding-left: 20px;
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.colophon {
+  margin-top: 32px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
   color: var(--muted);
   font-size: 12px;
 }
 
+.footer-row a {
+  gap: 6px;
+}
+
+.copyright {
+  margin: 0;
+}
+
 .idle-prompt {
-  margin-top: 26px;
+  margin-top: 16px;
 }
 
 .cursor {
   display: inline-block;
   align-self: center;
   width: 8px;
-  height: 15px;
+  height: 16px;
   background: var(--accent);
-  opacity: 0.75;
+  opacity: 0.8;
+  animation: cursor-blink 1.6s step-end infinite;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 60%, 100% {
+    opacity: 0.8;
+  }
+  61%, 99% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 480px) {
   .terminal {
     width: calc(100% - 40px);
     margin-top: 32px;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
+  }
+
+  .session {
+    gap: 10px;
+    font-size: 11px;
   }
 
   .session-label {
+    max-width: 13ch;
     font-size: 10px;
+  }
+
+  .intro {
+    padding-top: 28px;
   }
 
   .identity {
@@ -191,25 +321,76 @@ h1 {
     letter-spacing: -1px;
   }
 
-  .avatar {
-    width: 64px;
-    height: 64px;
+  .role {
+    font-size: 12px;
   }
 
-  .command-output,
-  .copyright {
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+  }
+
+  .command-output {
     padding-left: 0;
   }
 
   .prose {
-    font-size: 14px;
+    font-size: 15px;
   }
 
-  .about {
-    margin-top: 34px;
+  .about,
+  .projects,
+  .connect {
+    margin-top: 32px;
   }
 
   .social-links {
-    gap: 8px 24px;
+    gap: 4px 26px;
+    font-size: 15px;
+  }
+
+  .colophon {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 340px) {
+  .identity {
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .social-links {
+    column-gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .about,
+  .projects,
+  footer,
+  .cursor {
+    animation: none;
+  }
+
+  .social-links a span,
+  .footer-row a span,
+  .copy-email {
+    transition: none;
+  }
+
+  .social-links a:hover span,
+  .footer-row a:hover span {
+    transform: none;
   }
 }

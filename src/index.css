@@ -1,18 +1,18 @@
 :root {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  color: #d7ddd4;
-  background: #101310;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  color: #f0f2ec;
+  background: #101210;
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
 
-  --accent: #a5be94;
-  --muted: #8d9989;
-  --border: #2a3228;
+  --accent: #b4d39b;
+  --muted: #969f91;
+  --border: #2d332b;
 }
 
 * {
@@ -25,15 +25,15 @@ body {
 }
 
 ::selection {
-  color: #101310;
-  background: #a5be94;
+  color: #101210;
+  background: var(--accent);
 }
 
 a {
   color: inherit;
-  text-decoration-color: #58674e;
+  text-decoration-color: #606f56;
   text-underline-offset: 5px;
-  transition: color 150ms ease, text-decoration-color 150ms ease;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
 a:hover {
@@ -41,7 +41,8 @@ a:hover {
   text-decoration-color: var(--accent);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
   border-radius: 1px;
@@ -54,7 +55,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a {
+  a,
+  button {
     transition: none;
   }
 }
