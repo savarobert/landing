@@ -7,30 +7,23 @@
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist --cname robertsava.com",
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "astro preview",
+    "test": "node --test src/lib/publication.test.ts"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
+    "@astrojs/rss": "^4.0.20",
     "@fontsource/ibm-plex-mono": "^5.3.2",
-    "@fontsource/roboto": "^5.3.1",
-    "@mui/icons-material": "^9.6.0",
-    "@mui/material": "^9.6.0",
-    "postcss": "^8.5.34",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "astro": "^7.5.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@types/node": "^24.13.4",
     "eslint": "^10.16.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-astro": "^3.2.3",
     "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "typescript": "^6.0.0",

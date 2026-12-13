@@ -1,3 +1,53 @@
 # robertsava.com
 
-Source code for robertsava.com . Decided to play around with React and MUI for generating static pages.
+Astro generates the homepage, blog, and RSS feed for [robertsava.com](https://robertsava.com).
+
+## Local development
+
+Use Node.js 24 to match GitHub Actions.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm test`, `npm run lint`, and `npm run build` before publishing. Use `npm run preview` to inspect the generated site in `dist/`.
+
+## Write a post
+
+Create a Markdown file such as `src/content/blog/first-post.md`. The filename becomes the URL at `/blog/first-post/`.
+
+```markdown
+---
+title: My first post
+description: A short summary for the archive and feed.
+date: 2026-01-15
+tags: [web, development]
+draft: true
+---
+
+Write the article here.
+```
+
+Set `draft: false` to publish. A future date keeps the post out of the site until a build runs on or after that date. To trigger a build without a commit, run **Deploy site** in GitHub Actions.
+
+The homepage shows the three newest published posts. The full archive is at `/blog/` and the RSS feed is at `/blog/feed.xml`.
+
+## List a project
+
+Add a file such as `src/content/projects/example.md`.
+
+```markdown
+---
+title: Example project
+href: https://example.com/
+description: What the project does and who it helps.
+published: false
+---
+```
+
+Set `published: true` to include it on the homepage. Empty project and blog sections stay hidden. Publication flags affect the generated site only. Keep private drafts and project details out of the repository.
+
+## Deployment
+
+Pushing to `main` runs the [deployment workflow](.github/workflows/deploy.yml). It builds the static site and publishes `dist/` to the `gh-pages` branch, preserving the existing custom domain. Keep `CNAME` out of `public/` and `dist/`.

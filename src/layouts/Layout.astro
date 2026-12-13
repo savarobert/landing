@@ -1,0 +1,73 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import '@fontsource/ibm-plex-mono/latin-600.css'
+import '../index.css'
+import '../App.css'
+
+interface Props {
+  title: string
+  description?: string
+  path?: string
+}
+
+const {
+  title,
+  description = "Robert Sava is a software engineer who enjoys building things, music, gaming, and all things tech.",
+  path = '~',
+} = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const year = new Date().getFullYear()
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="Robert Sava's blog" href="/blog/feed.xml" />
+    <title>{title}</title>
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="ec410179-50c9-4b96-95a4-d587f4982c53"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <main class="terminal" aria-label={path === '~' ? "Robert Sava's personal homepage" : "Robert Sava's blog"}>
+      <div class="session">
+        <span class="session-host">rob@home</span>
+        <span class="session-path">{path}</span>
+        {path === '~' ? (
+          <span class="session-label">personal homepage</span>
+        ) : (
+          <a class="session-label session-home" href="/">← home</a>
+        )}
+      </div>
+      <slot />
+      <footer class="colophon">
+        <div class="footer-row">
+          <p class="copyright">© {year} Robert Sava</p>
+          <a href="https://github.com/savarobert/landing" data-umami-event="outbound-link-click" data-umami-event-url="https://github.com/savarobert/landing">
+            View source <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="command idle-prompt" aria-hidden="true">
+          <span>$</span> <span class="cursor"></span>
+        </p>
+      </footer>
+    </main>
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+        if (link.host !== window.location.host && !link.hasAttribute('data-umami-event')) {
+          link.dataset.umamiEvent = 'outbound-link-click'
+          link.dataset.umamiEventUrl = link.href
+        }
+      })
+    </script>
+  </body>
+</html>
