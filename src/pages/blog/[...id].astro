@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import { getPosts } from '../../lib/content'
+import avatar from '../../assets/avatar.jpeg'
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }))
@@ -14,13 +15,39 @@ const { Content } = await render(post)
 const formattedDate = post.data.date.toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 })
+const homepage = new URL('/', Astro.site).href
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${canonical}#article`,
+  headline: post.data.title,
+  description: post.data.description,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: post.data.date.toISOString(),
+  author: {
+    '@type': 'Person',
+    '@id': `${homepage}#person`,
+    name: 'Robert Sava',
+    image: new URL(avatar.src, Astro.site).href,
+    url: homepage,
+  },
+  ...(post.data.tags.length > 0 ? { keywords: post.data.tags } : {}),
+}
 ---
 
-<Layout title={`${post.data.title} · Robert Sava`} description={post.data.description} path="~/blog">
+<Layout title={`${post.data.title} · Robert Sava`} description={post.data.description} path="~/blog" type="article" structuredData={article}>
+  <Fragment slot="head">
+    <meta name="author" content="Robert Sava" />
+    <meta property="article:published_time" content={post.data.date.toISOString()} />
+    <meta property="article:author" content={homepage} />
+  </Fragment>
   <article>
     <header class="intro post-header">
       <p class="command"><span aria-hidden="true">$</span> cat {post.id}.md</p>
       <h1>{post.data.title}</h1>
+      <p class="post-author">By <a href="/" rel="author">Robert Sava</a></p>
       <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
       <p class="post-description">{post.data.description}</p>
       {post.data.tags.length > 0 && <ul class="tags" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
@@ -35,6 +62,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
 
 <style>
   .post-header h1 { margin-top: 24px; font-size: clamp(26px, 5vw, 36px); letter-spacing: -1px; overflow-wrap: anywhere; }
+  .post-author { margin-top: 16px; color: var(--muted); font-size: 13px; }
   time { display: block; margin-top: 16px; color: var(--muted); font-size: 13px; }
   .post-description { margin-top: 16px; color: #cbd1c6; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 16px 0 0; list-style: none; color: var(--muted); font-size: 12px; }

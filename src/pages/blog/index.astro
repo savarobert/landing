@@ -8,7 +8,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('en-GB', {
 })
 ---
 
-<Layout title="Blog · Robert Sava" description="Writing by Robert Sava about software and things he builds." path="~/blog">
+<Layout title="Software & Project Notes · Robert Sava" description="Notes by Robert Sava on software engineering and the projects he builds." path="~/blog" noindex={posts.length === 0}>
   <header class="intro blog-header">
     <p class="command"><span aria-hidden="true">$</span> ls -lt posts/</p>
     <h1>Blog</h1>

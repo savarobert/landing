@@ -9,9 +9,20 @@ const latestPosts = posts.slice(0, 3)
 const formatDate = (date: Date) => new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(date)
+const homepage = new URL('/', Astro.site).href
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${homepage}#person`,
+  name: 'Robert Sava',
+  url: homepage,
+  jobTitle: 'Software engineer',
+  image: new URL(avatar.src, Astro.site).href,
+  sameAs: ['https://github.com/savarobert', 'https://www.linkedin.com/in/savarobert'],
+}
 ---
 
-<Layout title="Robert Sava">
+<Layout title="Robert Sava · Software Engineer" description="Meet Robert Sava, a software engineer. Explore the Astro and TypeScript source behind his terminal-style homepage or get in touch." structuredData={person}>
   <header class="intro">
     <p class="command"><span aria-hidden="true">$</span> whoami</p>
     <div class="identity">
