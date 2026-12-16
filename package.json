@@ -9,9 +9,10 @@
     "deploy": "gh-pages -d dist --cname robertsava.com",
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "postbuild": "node scripts/check-assets.mjs",
     "lint": "eslint .",
     "preview": "astro preview",
-    "test": "node --test src/lib/publication.test.ts"
+    "test": "node --test src/lib/publication.test.ts scripts/check-assets.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -51,3 +51,17 @@ Set `published: true` to include it on the homepage. Empty project and blog sect
 ## Deployment
 
 Pushing to `main` runs the [deployment workflow](.github/workflows/deploy.yml). It builds the static site and publishes `dist/` to the `gh-pages` branch, preserving the existing custom domain. Keep `CNAME` out of `public/` and `dist/`.
+
+## Asset caching
+
+GitHub Pages serves the site behind Cloudflare. GitHub Pages does not support a custom `_headers` file, so browser caching for generated assets is configured in Cloudflare.
+
+The [response header rule](cloudflare/immutable-assets-rule.json) sets `Cache-Control` to `public, max-age=31536000, immutable` for successful `/assets/` responses on `robertsava.com`. HTML, feeds, redirects, and error responses retain their existing policy. A response header transform changes the browser policy without changing Cloudflare's edge cache TTL.
+
+To activate the rule in the Cloudflare dashboard, open the `robertsava.com` zone, choose **Rules → Transform Rules → Modify Response Header**, and create a rule using the JSON file's expression. Add a **Set static** header operation for `Cache-Control` with the value above, then deploy it. Place it after any other rule that modifies `Cache-Control` so this policy takes precedence for `/assets/`.
+
+For API deployment, add the JSON object as a rule in the zone's `http_response_headers_transform` ruleset. Preserve the rules already in that ruleset. See [Cloudflare's response header rule API documentation](https://developers.cloudflare.com/rules/transform/response-header-modification/create-api/).
+
+`npm run build` checks that all files in `dist/assets/` have fingerprinted names and rejects `public/assets/`, whose files would be copied without fingerprinting. Keep `build.assets` set to `assets`, import cacheable files from `src/`, and leave files with stable URLs outside this directory. The shared stylesheet is inlined to remove its render-blocking request while fonts and images retain fingerprinted URLs.
+
+After deploying the site and activating the Cloudflare rule, request a current `/assets/` font or image URL with `curl -I` and confirm `Cache-Control: public, max-age=31536000, immutable`. Also check `/` and a nonexistent `/assets/` URL to confirm they do not receive the immutable policy.

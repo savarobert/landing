@@ -1,0 +1,15 @@
+{
+  "ref": "immutable_generated_assets",
+  "description": "Cache fingerprinted site assets in browsers for one year",
+  "expression": "(http.host eq \"robertsava.com\" and starts_with(http.request.uri.path, \"/assets/\") and http.response.code in {200 304})",
+  "action": "rewrite",
+  "action_parameters": {
+    "headers": {
+      "cache-control": {
+        "operation": "set",
+        "value": "public, max-age=31536000, immutable"
+      }
+    }
+  },
+  "enabled": true
+}
